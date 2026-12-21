@@ -44,6 +44,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Minimal custom styles - leveraging Tailwind utilities */
+        html { color-scheme: light; }
+        html.dark { color-scheme: dark; }
+        html.theme-switching,
+        html.theme-switching *,
+        html.theme-switching *::before,
+        html.theme-switching *::after {
+            transition: none !important;
+        }
+
         @media (prefers-reduced-motion: no-preference) {
             html { scroll-behavior: smooth; }
         }
@@ -131,7 +140,7 @@
                     Explore culinary delights and coffee gems across Europe, from the romantic streets of Paris to the hidden corners of Amsterdam.
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <a href="https://maps.app.goo.gl/JciRQkngJ8vSGhtL7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/JciRQkngJ8vSGhtL7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/paris.jpg" alt="Paris" width="800" height="449" fetchpriority="high" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris</h3>
@@ -139,7 +148,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/V29zq7qzbKUrHNcQ8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/V29zq7qzbKUrHNcQ8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/paris-coffee.jpg" alt="Paris Specialty Coffee" width="800" height="451" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Specialty Coffee</h3>
@@ -147,7 +156,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/KmJGQZcHBBaJ8wHz8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/KmJGQZcHBBaJ8wHz8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/paris-bakes.jpg" alt="Paris Bread, Cheese, Chocolate &amp; Pastries" width="800" height="1067" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Bread, Cheese, Chocolate &amp; Pastries</h3>
@@ -155,7 +164,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/yTLnCPBmBEpc2z7E9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/yTLnCPBmBEpc2z7E9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/paris-wine.jpg" alt="Paris Bars &amp; Wine Stores" width="395" height="527" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Bars &amp; Wine Stores</h3>
@@ -163,7 +172,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/evxGRKRaAgUCV3HM8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/evxGRKRaAgUCV3HM8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/lyon.jpg" alt="Lyon" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Lyon</h3>
@@ -171,7 +180,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/JKyTc8fmKYvgqjNj7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/JKyTc8fmKYvgqjNj7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/burgundy.jpg" alt="Burgundy" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Burgundy</h3>
@@ -179,7 +188,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/JbLVr1sHCbNhzpBa7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/JbLVr1sHCbNhzpBa7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/ant.jpg" alt="Antwerp" width="800" height="530" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Antwerp</h3>
@@ -187,7 +196,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/4aFqbCgd1crnf7un9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/4aFqbCgd1crnf7un9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/ant-coffee.jpg" alt="Antwerp Coffee" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Antwerp Coffee</h3>
@@ -195,7 +204,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/iXAUL5je8EJzT3SE7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/iXAUL5je8EJzT3SE7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/ams.jpg" alt="Amsterdam" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Amsterdam</h3>
@@ -203,7 +212,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/bQmu3Rfw2eCXgorH7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/bQmu3Rfw2eCXgorH7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/cph.jpg" alt="Copenhagen" width="659" height="878" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Copenhagen</h3>
@@ -211,7 +220,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/tvJNKoQSo5V7TfSu6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/tvJNKoQSo5V7TfSu6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/arn.jpg" alt="Stockholm" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Stockholm</h3>
@@ -229,7 +238,7 @@
                     Wherever you go, your mind will be blown!
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <a href="https://maps.app.goo.gl/6wyBay3vmPQXn91fA" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/6wyBay3vmPQXn91fA" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/bkk.jpg" alt="Bangkok" width="800" height="447" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok</h3>
@@ -237,7 +246,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/ggZhUkB4NprgbyLX7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/ggZhUkB4NprgbyLX7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/bkk-coffee.jpg" alt="Bangkok Coffee &amp; Tea" width="800" height="446" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok Coffee &amp; Tea</h3>
@@ -245,7 +254,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/y6aGEWYXdN8BmTG68" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/y6aGEWYXdN8BmTG68" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/bkk-ramen.jpg" alt="Bangkok Ramen" width="629" height="839" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok Ramen</h3>
@@ -253,7 +262,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/qiJJQyNeUMtyU5Ut8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/qiJJQyNeUMtyU5Ut8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/tokyo.jpg" alt="Tokyo" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Tokyo</h3>
@@ -261,7 +270,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/spVLp4UFzoFAqeZ49" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/spVLp4UFzoFAqeZ49" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/roj.jpg" alt="Rest of Japan" width="800" height="447" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Rest of Japan</h3>
@@ -269,7 +278,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/HHSwiMhG4NKX974b6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/HHSwiMhG4NKX974b6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/hk.jpg" alt="HK" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">HK</h3>
@@ -287,7 +296,7 @@
                     If you're stuck there, or willing to risk it...
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <a href="https://maps.app.goo.gl/SWoYo9GPmfUukmxf9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/SWoYo9GPmfUukmxf9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/sf.jpg" alt="SF Bay Area" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">SF Bay Area</h3>
@@ -295,7 +304,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/KLrP3tmxYU6z2beo8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/KLrP3tmxYU6z2beo8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/sf-cn.jpg" alt="SF Bay Area Regional Chinese Food" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">SF Bay Area Regional Chinese Food</h3>
@@ -303,7 +312,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/4yycRqpJ1WBRBmvg9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/4yycRqpJ1WBRBmvg9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/la.jpg" alt="LA" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">LA</h3>
@@ -311,7 +320,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/6LfAoVkAjrVdC1TG8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/6LfAoVkAjrVdC1TG8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/cdmx.jpg" alt="CDMX" width="800" height="372" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">CDMX</h3>
@@ -319,7 +328,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/6UiuU5atsSQrGDps5" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/6UiuU5atsSQrGDps5" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/cdmx-coffee.jpg" alt="CDMX Coffee &amp; Bakeries" width="726" height="968" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">CDMX Coffee &amp; Bakeries</h3>
@@ -327,7 +336,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/eMvJGZBkKUJSBPG96" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/eMvJGZBkKUJSBPG96" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/nyc.jpg" alt="NYC" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">NYC</h3>
@@ -335,7 +344,7 @@
                             <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
                         </div>
                     </a>
-                    <a href="https://maps.app.goo.gl/bak66WehMEdLdGpn8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                    <a href="https://maps.app.goo.gl/bak66WehMEdLdGpn8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
                         <img src="img/list_img/nyc-coffee.jpg" alt="NYC Coffee" width="800" height="599" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
                         <div class="p-6 flex flex-col flex-grow">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">NYC Coffee</h3>
@@ -382,6 +391,22 @@
         let lastScrolled = null;
         let scrollTicking = false;
 
+        let themeSwitchFrame = null;
+
+        function applyThemeClass(isDark) {
+            const root = document.documentElement;
+            if (themeSwitchFrame !== null) {
+                cancelAnimationFrame(themeSwitchFrame);
+            }
+            root.classList.add('theme-switching');
+            root.classList.toggle('dark', isDark);
+            void root.offsetHeight;
+            themeSwitchFrame = window.requestAnimationFrame(() => {
+                root.classList.remove('theme-switching');
+                themeSwitchFrame = null;
+            });
+        }
+
         function syncThemeButtonState() {
             const isDark = document.documentElement.classList.contains('dark');
             darkModeToggle.setAttribute('aria-pressed', String(isDark));
@@ -389,7 +414,8 @@
         }
 
         function toggleDarkMode() {
-            const isDark = document.documentElement.classList.toggle('dark');
+            const isDark = !document.documentElement.classList.contains('dark');
+            applyThemeClass(isDark);
             try {
                 localStorage.setItem('themePreference', isDark ? 'dark' : 'light');
             } catch (_) {}
@@ -466,7 +492,7 @@
         }, { passive: true });
         prefersDarkQuery.addEventListener('change', (e) => {
             if (!getSavedTheme()) {
-                document.documentElement.classList.toggle('dark', e.matches);
+                applyThemeClass(e.matches);
                 syncThemeButtonState();
             }
         });
