@@ -3,83 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>food.physh.net</title>
+    <title>Guillaume's Food Lists — food.physh.net</title>
+    <meta name="description" content="Curated food, coffee, pastry, wine, and ramen lists from cities around the world, updated as I travel.">
+    <meta property="og:title" content="Guillaume's Food Lists">
+    <meta property="og:description" content="Curated food and coffee lists from cities around the world.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://food.physh.net/">
+    <meta property="og:image" content="https://food.physh.net/img/list_img/paris.jpg">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('themePreference');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                }
+            }
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-    tailwind.config = {
-        darkMode: 'class',
-        theme: {
-        extend: {
-            fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
             }
-        }
-        }
-    }
+        };
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Minimal custom styles - leveraging Tailwind utilities */
-        html { scroll-behavior: smooth; }
-        
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+
         .nav-bar {
             backdrop-filter: blur(10px);
             background-color: rgba(255, 255, 255, 0.95);
             border-bottom: 1px solid rgba(229, 231, 235, 0.5);
         }
-        
+
         .dark .nav-bar {
             background-color: rgba(17, 24, 39, 0.95);
             border-bottom: 1px solid rgba(75, 85, 99, 0.5);
         }
-        
+
         .nav-bar.scrolled {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
-        
+
         .dark .nav-bar.scrolled {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
         }
-        
+
         .section-anchor { scroll-margin-top: 100px; }
-        
+
         /* Navigation link hover states - only for non-active links */
         .nav-link:hover:not(.active) {
             background-color: rgba(59, 130, 246, 0.1);
         }
-        
+
         .dark .nav-link:hover:not(.active) {
             background-color: rgba(96, 165, 250, 0.1);
         }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen">
+<body id="top" class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 min-h-screen">
 
     <!-- Navigation Bar -->
-    <nav id="navbar" class="nav-bar fixed top-0 left-0 right-0 z-50 px-4 py-3">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-6">
-                <a href="#top" class="nav-link px-3 py-2 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 transition-all duration-200">
+    <nav id="navbar" aria-label="Primary" class="nav-bar fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 sm:gap-4">
+                <a href="#top" class="nav-link active bg-blue-600 text-white dark:bg-blue-400 dark:text-gray-900 whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200">
                     Top
                 </a>
-                <a href="#europe" class="nav-link px-3 py-2 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 transition-all duration-200">
+                <a href="#europe" class="nav-link whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors duration-200">
                     Europe
                 </a>
-                <a href="#asia" class="nav-link px-3 py-2 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 transition-all duration-200">
+                <a href="#asia" class="nav-link whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors duration-200">
                     Asia
                 </a>
-                <a href="#northamerica" class="nav-link px-3 py-2 rounded-full text-sm font-medium text-gray-700 dark:text-gray-200 transition-all duration-200">
+                <a href="#northamerica" class="nav-link whitespace-nowrap px-2.5 sm:px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-200 transition-colors duration-200">
                     North America
                 </a>
             </div>
-            
-            <button id="darkModeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-100 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition-all duration-300">
+
+            <button id="darkModeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" class="shrink-0 p-2 rounded-full bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-100 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition-[background-color,box-shadow] duration-300">
                 <!-- Moon icon (shown in light mode - click to go dark) -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-all duration-300 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                 </svg>
                 <!-- Sun icon (shown in dark mode - click to go light) -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-all duration-300 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="5"/>
                     <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
                 </svg>
@@ -88,7 +114,7 @@
     </nav>
 
     <div class="flex flex-col items-center p-4 pt-20">
-        <header id="top" class="w-full max-w-4xl mx-auto flex justify-center items-start py-6 px-4 mb-8">
+        <header class="w-full max-w-4xl mx-auto flex justify-center items-start py-6 px-4 mb-8">
             <div class="text-center">
                 <h1 class="text-4xl font-extrabold text-blue-600 dark:text-blue-400 mb-2">Guillaume's Food Lists</h1>
                 <p class="text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
@@ -98,361 +124,360 @@
         </header>
 
         <main class="w-full max-w-4xl mx-auto">
+            <!-- Europe -->
+            <section id="europe" class="section-anchor w-full mb-16 px-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 text-center">Europe</h2>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 text-center max-w-2xl mx-auto">
+                    Explore culinary delights and coffee gems across Europe, from the romantic streets of Paris to the hidden corners of Amsterdam.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://maps.app.goo.gl/JciRQkngJ8vSGhtL7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/paris.jpg" alt="Paris" width="800" height="449" fetchpriority="high" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">This needs no introduction.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/V29zq7qzbKUrHNcQ8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/paris-coffee.jpg" alt="Paris Specialty Coffee" width="800" height="451" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Specialty Coffee</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">With many, many coffee shops, a little curation was needed to find the best brews.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/KmJGQZcHBBaJ8wHz8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/paris-bakes.jpg" alt="Paris Bread, Cheese, Chocolate &amp; Pastries" width="800" height="1067" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Bread, Cheese, Chocolate &amp; Pastries</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">By popular demand...</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/yTLnCPBmBEpc2z7E9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/paris-wine.jpg" alt="Paris Bars &amp; Wine Stores" width="395" height="527" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Paris Bars &amp; Wine Stores</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Gotta stay hydrated!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/evxGRKRaAgUCV3HM8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/lyon.jpg" alt="Lyon" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Lyon</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">The best food city in France.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/JKyTc8fmKYvgqjNj7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/burgundy.jpg" alt="Burgundy" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Burgundy</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Where to eat delicious french fare between wine tastings.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/JbLVr1sHCbNhzpBa7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/ant.jpg" alt="Antwerp" width="800" height="530" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Antwerp</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Still discovering this vibrant city, but here's some stuff worth trying!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/4aFqbCgd1crnf7un9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/ant-coffee.jpg" alt="Antwerp Coffee" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Antwerp Coffee</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Not the most developed scene, but there are some true gems to be found.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/iXAUL5je8EJzT3SE7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/ams.jpg" alt="Amsterdam" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Amsterdam</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">There is finally interesting stuff to eat!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/bQmu3Rfw2eCXgorH7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/cph.jpg" alt="Copenhagen" width="659" height="878" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Copenhagen</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">The new capital of modern cuisine, super pretentious but interesting.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/tvJNKoQSo5V7TfSu6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/arn.jpg" alt="Stockholm" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Stockholm</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Super underrated, and way warmer than Copenhagen.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Asia -->
+            <section id="asia" class="section-anchor w-full mb-16 px-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 text-center">Asia</h2>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 text-center max-w-2xl mx-auto">
+                    Wherever you go, your mind will be blown!
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://maps.app.goo.gl/6wyBay3vmPQXn91fA" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/bkk.jpg" alt="Bangkok" width="800" height="447" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">The most insane and insanely affordable food scene you'll ever encounter.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/ggZhUkB4NprgbyLX7" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/bkk-coffee.jpg" alt="Bangkok Coffee &amp; Tea" width="800" height="446" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok Coffee &amp; Tea</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Bangkok doesn't mess around when it comes to coffee and tea – truly impressive.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/y6aGEWYXdN8BmTG68" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/bkk-ramen.jpg" alt="Bangkok Ramen" width="629" height="839" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Bangkok Ramen</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">One of the best Ramen cities, close enough to Japan to be super authentic.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/qiJJQyNeUMtyU5Ut8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/tokyo.jpg" alt="Tokyo" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Tokyo</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">It's a bit crowded these days, but the food experience is unparalleled.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/spVLp4UFzoFAqeZ49" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/roj.jpg" alt="Rest of Japan" width="800" height="447" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Rest of Japan</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Beyond Tokyo, discover culinary treasures worth a train ride or a scenic drive.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/HHSwiMhG4NKX974b6" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/hk.jpg" alt="HK" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">HK</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">It's quite a vibe, you can see the identity struggle at every street corner and in every plate of food!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- North America -->
+            <section id="northamerica" class="section-anchor w-full mb-16 px-4">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 text-center">North America</h2>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 text-center max-w-2xl mx-auto">
+                    If you're stuck there, or willing to risk it...
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="https://maps.app.goo.gl/SWoYo9GPmfUukmxf9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/sf.jpg" alt="SF Bay Area" width="800" height="449" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">SF Bay Area</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">This list could be stale as I left in July 2025</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/KLrP3tmxYU6z2beo8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/sf-cn.jpg" alt="SF Bay Area Regional Chinese Food" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">SF Bay Area Regional Chinese Food</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">It really shines!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/4yycRqpJ1WBRBmvg9" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/la.jpg" alt="LA" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">LA</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">...or is it HELL-A? The food scene is undeniably good though!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/6LfAoVkAjrVdC1TG8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/cdmx.jpg" alt="CDMX" width="800" height="372" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">CDMX</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Hopefully the altitude and bad water won't kill you – the food is divine!</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/6UiuU5atsSQrGDps5" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/cdmx-coffee.jpg" alt="CDMX Coffee &amp; Bakeries" width="726" height="968" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">CDMX Coffee &amp; Bakeries</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">Mexico City boasts a real strong coffee and bakery scene, not to be missed.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/eMvJGZBkKUJSBPG96" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/nyc.jpg" alt="NYC" width="800" height="370" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">NYC</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">All the crazy stuff you can imagine + some good local spots.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                    <a href="https://maps.app.goo.gl/bak66WehMEdLdGpn8" target="_blank" rel="noopener noreferrer" class="group flex flex-col bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl overflow-hidden transform transition-[transform,box-shadow] duration-300 motion-safe:hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                        <img src="img/list_img/nyc-coffee.jpg" alt="NYC Coffee" width="800" height="599" loading="lazy" decoding="async" class="w-full h-48 object-cover rounded-t-xl">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">NYC Coffee</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">A much better coffee scene than SF, to be honest.</p>
+                            <span class="mt-4 inline-block bg-blue-600 group-hover:bg-blue-700 dark:bg-blue-600 dark:group-hover:bg-blue-500 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">View List</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
         </main>
 
-    <footer class="w-full max-w-4xl mx-auto text-center py-8 mt-12 border-t border-gray-300 dark:border-gray-600">
-    <p class="text-gray-800 dark:text-gray-200 mb-4 text-xl font-semibold">
-        Other beta lists worth checking out:
-    </p>
+        <footer class="w-full max-w-4xl mx-auto text-center py-8 mt-12 border-t border-gray-300 dark:border-gray-600">
+            <p class="text-gray-800 dark:text-gray-200 mb-4 text-xl font-semibold">
+                Other beta lists worth checking out:
+            </p>
 
-    <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-lg">
-        <a href="https://goo.gl/maps/PhVcsYeYLDXrpVdq8" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Barcelona</a>
-        <a href="https://goo.gl/maps/GSb1PRqJFtzQwFxU6" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Bordeaux</a>
-        <a href="https://goo.gl/maps/hgAs53Zfe3DHRezUA" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Bratislava</a>
-        <a href="https://goo.gl/maps/2gZ59fTMWWf5LBYP8" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Frankfurt</a>
-        <a href="https://goo.gl/maps/ih1vTr9NTdu2KAFG8" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Madrid</a>
-        <a href="https://goo.gl/maps/PKkMwtwTNPVenwS7A" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Munich</a>
-        <a href="https://goo.gl/maps/5NU5RSDiSkW2suMw7" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Warsaw</a>
-        <a href="https://goo.gl/maps/Ge8biRBkhH3FENAq6" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Paris Asian Food</a>
-    </div>
+            <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-lg">
+                <a href="https://goo.gl/maps/PhVcsYeYLDXrpVdq8" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Barcelona</a>
+                <a href="https://goo.gl/maps/GSb1PRqJFtzQwFxU6" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Bordeaux</a>
+                <a href="https://goo.gl/maps/hgAs53Zfe3DHRezUA" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Bratislava</a>
+                <a href="https://goo.gl/maps/2gZ59fTMWWf5LBYP8" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Frankfurt</a>
+                <a href="https://goo.gl/maps/ih1vTr9NTdu2KAFG8" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Madrid</a>
+                <a href="https://goo.gl/maps/PKkMwtwTNPVenwS7A" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Munich</a>
+                <a href="https://goo.gl/maps/5NU5RSDiSkW2suMw7" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Warsaw</a>
+                <a href="https://goo.gl/maps/Ge8biRBkhH3FENAq6" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200">Paris Asian Food</a>
+            </div>
 
-    <p class="mt-6 text-sm text-gray-600 dark:text-gray-400">Life is too short to eat bad food and drink bad coffee™</p>
-    <p class="text-sm text-gray-500 dark:text-gray-500">Vibecoded with Claude & Cursor</p>
-    </footer>
+            <p class="mt-6 text-sm text-gray-600 dark:text-gray-400">Life is too short to eat bad food and drink bad coffee™</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Vibecoded with Gemini, Claude &amp; Cursor</p>
+        </footer>
     </div>
 
     <script>
-        // Array of link data, now structured with sections
-        const linksData = [
-            {
-                type: 'section',
-                id: 'europe',
-                title: 'Europe',
-                description: 'Explore culinary delights and coffee gems across Europe, from the romantic streets of Paris to the hidden corners of Amsterdam.',
-                links: [
-                    {
-                        title: 'Paris',
-                        description: 'This needs no introduction.',
-                        imageUrl: '/img/list_img/paris.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/JciRQkngJ8vSGhtL7',
-                    },
-                    {
-                        title: 'Paris Specialty Coffee',
-                        description: 'With many, many coffee shops, a little curation was needed to find the best brews.',
-                        imageUrl: '/img/list_img/paris-coffee.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/V29zq7qzbKUrHNcQ8',
-                    },
-                    {
-                        title: 'Paris Bread, Cheese, Chocolate & Pastries',
-                        description: 'By popular demand...',
-                        imageUrl: '/img/list_img/paris-bakes.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/KmJGQZcHBBaJ8wHz8',
-                    },
-                    {
-                        title: 'Paris Bars & Wine Stores',
-                        description: 'Gotta stay hydrated!',
-                        imageUrl: '/img/list_img/paris-wine.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/yTLnCPBmBEpc2z7E9',
-                    },
-                    {
-                        title: 'Lyon',
-                        description: 'The best food city in France.',
-                        imageUrl: '/img/list_img/lyon.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/evxGRKRaAgUCV3HM8',
-                    },
-                    {
-                        title: 'Burgundy',
-                        description: 'Where to eat delicious french fare between wine tastings.',
-                        imageUrl: '/img/list_img/burgundy.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/JKyTc8fmKYvgqjNj7',
-                    },
-                    {
-                        title: 'Antwerp',
-                        description: 'Still discovering this vibrant city, but here\'s some stuff worth trying!',
-                        imageUrl: '/img/list_img/ant.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/JbLVr1sHCbNhzpBa7',
-                    },
-                    {
-                        title: 'Antwerp Coffee',
-                        description: 'Not the most developed scene, but there are some true gems to be found.',
-                        imageUrl: '/img/list_img/ant-coffee.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/4aFqbCgd1crnf7un9',
-                    },
-                    {
-                        title: 'Amsterdam',
-                        description: 'There is finally interesting stuff to eat!',
-                        imageUrl: '/img/list_img/ams.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/iXAUL5je8EJzT3SE7',
-                    },
-                    {
-                        title: 'Copenhagen',
-                        description: 'The new capital of modern cuisine, super pretentious but interesting.',
-                        imageUrl: '/img/list_img/cph.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/bQmu3Rfw2eCXgorH7',
-                    },
-                    {
-                        title: 'Stockholm',
-                        description: 'Super underrated, and way warmer than Copenhagen.',
-                        imageUrl: '/img/list_img/arn.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/tvJNKoQSo5V7TfSu6',
-                    },
-                ]
-            },
-            {
-                type: 'section',
-                id: 'asia',
-                title: 'Asia',
-                description: 'Wherever you go, your mind will be blown!',
-                links: [
-                    {
-                        title: 'Bangkok',
-                        description: 'The most insane and insanely affordable food scene you\'ll ever encounter.',
-                        imageUrl: '/img/list_img/bkk.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/6wyBay3vmPQXn91fA',
-                    },
-                    {
-                        title: 'Bangkok Coffee & Tea',
-                        description: 'Bangkok doesn\'t mess around when it comes to coffee and tea – truly impressive.',
-                        imageUrl: '/img/list_img/bkk-coffee.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/ggZhUkB4NprgbyLX7',
-                    },
-                    {
-                        title: 'Bangkok Ramen',
-                        description: 'One of the best Ramen cities, close enough to Japan to be super authentic.',
-                        imageUrl: '/img/list_img/bkk-ramen.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/y6aGEWYXdN8BmTG68',
-                    },
-                    {
-                        title: 'Tokyo',
-                        description: 'It\'s a bit crowded these days, but the food experience is unparalleled.',
-                        imageUrl: '/img/list_img/tokyo.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/qiJJQyNeUMtyU5Ut8',
-                    },
-                    {
-                        title: 'Rest of Japan',
-                        description: 'Beyond Tokyo, discover culinary treasures worth a train ride or a scenic drive.',
-                        imageUrl: '/img/list_img/roj.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/spVLp4UFzoFAqeZ49',
-                    },
-                    {
-                        title: 'HK',
-                        description: 'It\'s quite a vibe, you can see the identity struggle at every street corner and in every plate of food!',
-                        imageUrl: '/img/list_img/hk.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/HHSwiMhG4NKX974b6',
-                    },
-                ]
-            },
-            {
-                type: 'section',
-                id: 'northamerica',
-                title: 'North America',
-                description: 'If you\'re stuck there, or willing to risk it...',
-                links: [
-                    {
-                        title: 'SF Bay Area',
-                        description: 'This list could be stale as I left in July 2025',
-                        imageUrl: '/img/list_img/sf.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/SWoYo9GPmfUukmxf9',
-                    },
-                    {
-                        title: 'SF Bay Area Regional Chinese Food',
-                        description: 'It really shines!',
-                        imageUrl: '/img/list_img/sf-cn.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/KLrP3tmxYU6z2beo8',
-                    },
-                    {
-                        title: 'LA',
-                        description: '...or is it HELL-A? The food scene is undeniably good though!',
-                        imageUrl: '/img/list_img/la.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/4yycRqpJ1WBRBmvg9',
-                    },
-                    {
-                        title: 'CDMX',
-                        description: 'Hopefully the altitude and bad water won\'t kill you – the food is divine!',
-                        imageUrl: '/img/list_img/cdmx.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/6LfAoVkAjrVdC1TG8',
-                    },
-                    {
-                        title: 'CDMX Coffee & Bakeries',
-                        description: 'Mexico City boasts a real strong coffee and bakery scene, not to be missed.',
-                        imageUrl: '/img/list_img/cdmx-coffee.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/6UiuU5atsSQrGDps5',
-                    },
-                    {
-                        title: 'NYC',
-                        description: 'All the crazy stuff you can imagine + some good local spots.',
-                        imageUrl: '/img/list_img/nyc.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/eMvJGZBkKUJSBPG96',
-                    },
-                    {
-                        title: 'NYC Coffee',
-                        description: 'A much better coffee scene than SF, to be honest.',
-                        imageUrl: '/img/list_img/nyc-coffee.jpg',
-                        linkUrl: 'https://maps.app.goo.gl/bak66WehMEdLdGpn8',
-                    },
-                ]
-            },
-        ];
-
-        // Get references to DOM elements
         const darkModeToggle = document.getElementById('darkModeToggle');
-        const htmlElement = document.documentElement;
-        const mainContent = document.querySelector('main');
         const navbar = document.getElementById('navbar');
-        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const sections = Array.from(document.querySelectorAll('main section[id]'));
+        const activeClasses = ['active', 'bg-blue-600', 'text-white', 'dark:bg-blue-400', 'dark:text-gray-900'];
+        const inactiveClasses = ['text-gray-700', 'dark:text-gray-200'];
+        const prefersDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-        /**
-         * Toggles dark mode on or off.
-         * Updates the 'dark' class on the HTML element and stores the preference in localStorage.
-         */
+        let sectionOffsets = [];
+        let lastActiveSection = null;
+        let lastScrolled = null;
+        let scrollTicking = false;
+
+        function syncThemeButtonState() {
+            const isDark = document.documentElement.classList.contains('dark');
+            darkModeToggle.setAttribute('aria-pressed', String(isDark));
+            darkModeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('themePreference', isDark ? 'dark' : 'light');
+            try {
+                localStorage.setItem('themePreference', isDark ? 'dark' : 'light');
+            } catch (_) {}
+            syncThemeButtonState();
         }
 
-        function applyInitialTheme() {
-            const saved = localStorage.getItem('themePreference');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const shouldBeDark = saved === 'dark' || (!saved && prefersDark);
-
-            document.documentElement.classList.toggle('dark', shouldBeDark);
+        function getSavedTheme() {
+            try {
+                return localStorage.getItem('themePreference');
+            } catch (_) {
+                return null;
+            }
         }
 
+        function cacheSectionOffsets() {
+            sectionOffsets = sections.map(section => ({
+                id: section.id,
+                top: section.offsetTop
+            }));
+        }
 
-        /**
-         * Updates the active state of navigation links based on scroll position
-         */
-        function updateActiveNavLink() {
-            const sections = linksData.filter(item => item.type === 'section');
-            const scrollPos = window.scrollY + 120; // Account for navbar height
-            
+        function updateOnScroll() {
+            scrollTicking = false;
+            const y = window.scrollY;
+            const isScrolled = y > 50;
+
+            if (isScrolled !== lastScrolled) {
+                navbar.classList.toggle('scrolled', isScrolled);
+                lastScrolled = isScrolled;
+            }
+
+            const scrollPos = y + 120;
             let currentSection = 'top';
-            
-            sections.forEach(section => {
-                const element = document.getElementById(section.id);
-                if (element && element.offsetTop <= scrollPos) {
-                    currentSection = section.id;
-                }
-            });
-            
-            // Special case for top section
-            if (scrollPos < 200) {
-                currentSection = 'top';
-            }
-            
-            // Update nav link active states
-            navLinks.forEach(link => {
-                link.classList.remove('active', 'bg-blue-500', 'text-white', 'dark:bg-blue-400', 'dark:text-gray-900');
-                const href = link.getAttribute('href');
-                if ((href === '#top' && currentSection === 'top') ||
-                    (href === `#${currentSection}` && currentSection !== 'top')) {
-                    link.classList.add('active', 'bg-blue-500', 'text-white', 'dark:bg-blue-400', 'dark:text-gray-900');
-                }
-            });
-        }
 
-        /**
-         * Handles navbar background on scroll
-         */
-        function handleNavbarScroll() {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }
-
-        /**
-         * Generates and appends link cards to the main content area, organized by sections.
-         */
-        function renderLinks() {
-            mainContent.innerHTML = ''; // Clear existing content
-
-            linksData.forEach(sectionData => {
-                if (sectionData.type === 'section') {
-                    const sectionDiv = document.createElement('section');
-                    sectionDiv.className = 'section-anchor w-full mb-16 px-4';
-                    sectionDiv.id = sectionData.id;
-
-                    // Section Title
-                    const sectionTitle = document.createElement('h2');
-                    sectionTitle.className = 'text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 text-center';
-                    sectionTitle.textContent = sectionData.title;
-                    sectionDiv.appendChild(sectionTitle);
-
-                    // Section Description (optional)
-                    if (sectionData.description) {
-                        const sectionDescription = document.createElement('p');
-                        sectionDescription.className = 'text-lg text-gray-700 dark:text-gray-300 mb-8 text-center max-w-2xl mx-auto';
-                        sectionDescription.textContent = sectionData.description;
-                        sectionDiv.appendChild(sectionDescription);
+            if (scrollPos >= 200) {
+                for (const section of sectionOffsets) {
+                    if (section.top <= scrollPos) {
+                        currentSection = section.id;
                     }
-
-                    // Grid container for links within this section
-                    const linksGrid = document.createElement('div');
-                    linksGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
-
-                    sectionData.links.forEach(link => {
-                        const card = document.createElement('a');
-                        card.href = link.linkUrl;
-                        card.target = "_blank";
-                        card.className = `
-                            block bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl
-                            overflow-hidden transform transition-all duration-300 hover:scale-105
-                            focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50
-                            flex flex-col
-                        `;
-
-                        card.innerHTML = `
-                            <img src="${link.imageUrl}" alt="${link.title}" class="w-full h-48 object-cover rounded-t-xl">
-                            <div class="p-6 flex flex-col flex-grow">
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">${link.title}</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-base flex-grow">${link.description}</p>
-                                <span class="mt-4 inline-block bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-full self-start transition-colors duration-200">
-                                    View List
-                                </span>
-                            </div>
-                        `;
-                        linksGrid.appendChild(card);
-                    });
-
-                    sectionDiv.appendChild(linksGrid);
-                    mainContent.appendChild(sectionDiv);
                 }
-            });
+                // Highlight the final section when scrolled to the bottom on tall viewports
+                if (sectionOffsets.length && y + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+                    currentSection = sectionOffsets[sectionOffsets.length - 1].id;
+                }
+            }
+
+            if (currentSection !== lastActiveSection) {
+                lastActiveSection = currentSection;
+                for (const link of navLinks) {
+                    const isActive = link.getAttribute('href') === `#${currentSection}`;
+                    link.classList.toggle('active', isActive);
+                    for (const cls of activeClasses) {
+                        if (cls !== 'active') link.classList.toggle(cls, isActive);
+                    }
+                    for (const cls of inactiveClasses) {
+                        link.classList.toggle(cls, !isActive);
+                    }
+                }
+            }
         }
 
-        // Event Listeners
+        function requestScrollUpdate() {
+            if (!scrollTicking) {
+                scrollTicking = true;
+                window.requestAnimationFrame(updateOnScroll);
+            }
+        }
+
         darkModeToggle.addEventListener('click', toggleDarkMode);
-        window.addEventListener('scroll', () => {
-            updateActiveNavLink();
-            handleNavbarScroll();
+        window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+        window.addEventListener('resize', () => {
+            cacheSectionOffsets();
+            requestScrollUpdate();
+        }, { passive: true });
+        prefersDarkQuery.addEventListener('change', (e) => {
+            if (!getSavedTheme()) {
+                document.documentElement.classList.toggle('dark', e.matches);
+                syncThemeButtonState();
+            }
         });
 
-        // Smooth scroll for navigation links
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                
-                if (targetElement) {
-                    const offsetTop = targetId === 'top' ? 0 : targetElement.offsetTop - 100;
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: 'smooth'
-                    });
-                }
-            });
+        window.addEventListener('load', () => {
+            cacheSectionOffsets();
+            requestScrollUpdate();
         });
-
-        // Initial setup on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            applyInitialTheme();
-            renderLinks();
-            updateActiveNavLink();
-            handleNavbarScroll();
-        });
+        syncThemeButtonState();
+        cacheSectionOffsets();
+        updateOnScroll();
     </script>
 </body>
 </html>
